@@ -193,7 +193,7 @@ def first_block(n, k, l, draw=False):
         qc_first_block.append(gate_scs_nk(l, k), idxs_scs)
         
     # string with the operator, to be used as gate label
-    str_operator = "$1^{\otimes " + f'{n_first}' + "} \otimes$ SCS$_{" + f"{l},{k}" + "} \otimes 1^{\otimes " + f"{n_last}" + "}$"
+    str_operator = "$1^{\\otimes " + f'{n_first}' + "} \\otimes$ SCS$_{" + f"{l},{k}" + "} \\otimes 1^{\\otimes " + f"{n_last}" + "}$"
     
     ####################################
 
@@ -241,7 +241,7 @@ def second_block(n, k, l, draw=False):
         # appending SCS_{n, k} to appropriate indices
         qc_second_block.append(gate_scs_nk(l, l-1), idxs_scs)
         
-    str_operator = "SCS$_{" + f"{l},{l-1}" + "} \otimes 1^{\otimes " + f"{n_last}" + "}$"
+    str_operator = "SCS$_{" + f"{l},{l-1}" + "} \\otimes 1^{\\otimes " + f"{n_last}" + "}$"
     
     ####################################
 
@@ -351,7 +351,7 @@ def build_witness_circuit(prep: QuantumCircuit, k: int) -> QuantumCircuit:
     dicke = dicke_state(N, k)           # prepares |k, N> from |0...0>
     qc = QuantumCircuit(N, N)
     qc.compose(prep, inplace=True)
-    qc.compose(dicke.inverse(), inplace=True)  # apply U_D^\dagger
+    qc.compose(dicke.inverse(), inplace=True)  # apply U_D^\\dagger
     qc.measure(range(N), range(N))
     return qc
 
@@ -390,7 +390,7 @@ def run_dicke_fidelity_witness_on_iqm(
     """
     Runs the fidelity-style Dicke witness on IQM hardware.
 
-    Witness circuit:  U  -> U_D^\dagger -> measure
+    Witness circuit:  U  -> U_D^\\dagger -> measure
       where U is `prep` (your actual prepared state circuit)
             U_D is `dicke_state(N,k)` (your Dicke prep from the file)
 

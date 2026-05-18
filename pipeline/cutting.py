@@ -1,3 +1,4 @@
+from __future__ import annotations
 # -*- coding: utf-8 -*-
 """cutting.ipynb
 
@@ -9,8 +10,6 @@ Original file is located at
 import sys
 sys.path.append('../')
 from iqm.iqm_client import CircuitCompilationOptions
-from iqm.iqm_client.models import DDMode, STANDARD_DD_STRATEGY, HeraldingMode, MoveGateValidationMode, MoveGateFrameTrackingMode
-from __future__ import annotations
 from layout import build_initial_layout_list
 
 import numpy as np
@@ -260,5 +259,3 @@ def ghz_fidelity_lower_bound(corrs, N):
     ) / (N-1)
     return 0.5 * (Sx + Sz)
 
-F_lower = ghz_fidelity_lower_bound(corrs, N)
-print("F_lower =", F_lower)
